@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_kmeans_segmentation",
+  "source_file": "Prediction Sas Codes.sas",
+  "source_blob_sha": "bb33bec816616ff0430ceb7c101a2a706ea70d8d",
+  "source_commit": "3f7318cca5da28ce21fd9433abb44d8983f0c062",
+  "notes": "k-means segmentation: union of train/test, STDIZE, %doFASTCLUS for k=2..6; proc imports replaced by inline 40/20-row mock train/test"
+}

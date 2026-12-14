@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T17:52:47.563176Z",
+  "_captured_run_id": "r_9cb0affa5597468685e5892719a2845a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.X1 has 40 observations and 27 variables.",
+    "The data set WORK.X2 has 20 observations and 27 variables.",
+    "PROCEDURE LOGISTIC used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

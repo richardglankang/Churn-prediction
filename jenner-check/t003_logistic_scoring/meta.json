@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_logistic_scoring",
+  "source_file": "Prediction Sas Codes.sas",
+  "source_blob_sha": "bb33bec816616ff0430ceb7c101a2a706ea70d8d",
+  "source_commit": "3f7318cca5da28ce21fd9433abb44d8983f0c062",
+  "notes": "logistic models plus score/confusion matrix; proc imports replaced by inline mock train/test; ODS RTF lines dropped"
+}
