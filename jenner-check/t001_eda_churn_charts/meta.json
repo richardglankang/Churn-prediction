@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_eda_churn_charts",
+  "source_file": "Prediction Sas Codes.sas",
+  "source_blob_sha": "bb33bec816616ff0430ceb7c101a2a706ea70d8d",
+  "source_commit": "3f7318cca5da28ce21fd9433abb44d8983f0c062",
+  "notes": "EDA section: the churn percent VBAR/VBOX charts; proc import replaced by an inline 40-row mock of the Telco churn table, ODS RTF lines dropped"
+}

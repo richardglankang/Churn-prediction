@@ -1,0 +1,128 @@
+1          libname churn ".";
+NOTE: Libref CHURN was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_ce7e09a4d6db4d6a8102260631b6e3b6
+2          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+3          data churn.train;
+4            input Churn SeniorCitizen Partner Dependents tenure MonthlyCharges TotalCharges PaperlessBilling InternetService_Fiber_optic InternetService_No TechSupport_Yes StreamingTV_Yes StreamingMovies_Yes OnlineBackup_Yes DeviceProtection_Yes OnlineSecurity_Yes Contract_One_year Contract_Two_year PaymentMethod_electronic_check;
+5            datalines;
+46           ;
+47         run;
+
+NOTE: The data set CHURN.TRAIN has 40 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48         data churn.test;
+49           input Churn SeniorCitizen Partner Dependents tenure MonthlyCharges TotalCharges PaperlessBilling InternetService_Fiber_optic InternetService_No TechSupport_Yes StreamingTV_Yes StreamingMovies_Yes OnlineBackup_Yes DeviceProtection_Yes OnlineSecurity_Yes Contract_One_year Contract_Two_year PaymentMethod_electronic_check;
+50           datalines;
+71           ;
+72         run;
+
+NOTE: The data set CHURN.TEST has 20 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         /* combining training and test set*/
+75         proc sql;
+76         	create table churn.master as select * from churn.train union all select *
+77         		from churn.test;
+NOTE: Table CHURN.MASTER created, with 60 rows and 19 columns.
+78         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+79
+80         /*scaling */
+81         proc stdize data=churn.master out=churn.for_cluster method=RANGE;
+82            var MonthlyCharges TotalCharges tenure;
+83         run;
+NOTE: The data set CHURN.FOR_CLUSTER has 60 observations and 19 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         /* try k = 2 to 6 */
+86         %macro doFASTCLUS;
+87         	%do k=2 %to 6;
+88
+89         		proc fastclus data=churn.for_cluster radius=0 replace=full maxclusters=&k
+90         			out=churn.new_cluster&k;
+91         			var MonthlyCharges TotalCharges tenure SeniorCitizen partner dependents;
+92         		run;
+93
+94         		proc means data=churn.new_cluster&k;
+95         			Class cluster;
+96         			var churn MonthlyCharges TotalCharges tenure SeniorCitizen partner dependents;
+97         			output out=churn.testtemp MEAN=m;
+98         		run;
+99
+100        	%end;
+101        %mend;
+102
+103        %doFASTCLUS;
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set CHURN.TESTTEMP has 3 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set CHURN.TESTTEMP has 4 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set CHURN.TESTTEMP has 5 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set CHURN.TESTTEMP has 6 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set CHURN.TESTTEMP has 7 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,243 @@
+1          libname churn ".";
+NOTE: Libref CHURN was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f41fee846b92480b8d40a8394934b61b
+2          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+3
+4          data churn.customer_churn;
+5            length gender $6 Partner Dependents PhoneService PaperlessBilling Churn $3 MultipleLines OnlineSecurity OnlineBackup DeviceProtection TechSupport StreamingTV $20 InternetService $12 Contract $16 PaymentMethod $26;
+6            input gender $ SeniorCitizen Partner $ Dependents $ tenure PhoneService $ MultipleLines :$20. InternetService $ OnlineSecurity :$20. OnlineBackup :$20. DeviceProtection :$20. TechSupport :$20. StreamingTV :$20. Contract :$16. PaperlessBilling $ PaymentMethod :$26. MonthlyCharges TotalCharges Churn $;
+7            datalines;
+48           ;
+49         run;
+
+NOTE: The data set CHURN.CUSTOMER_CHURN has 40 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         proc sgplot data=churn.customer_churn pctlevel=group;
+52         vbar churn / stat=percent missing datalabel;
+53         label Embarked = "Overall Churn Rate";
+54         title "Churn Percent";
+55         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.10 seconds
+      
+
+56
+57
+58         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+59          VBAR gender/ group = churn stat=percent missing ;
+60          TITLE 'Churn vs Gender';
+61         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+62
+63         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+64          VBAR SeniorCitizen/ group = churn stat=percent missing ;
+65          TITLE 'Churn vs SeniorCitizen';
+66         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+67
+68         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+69          VBAR Partner/ group = churn stat=percent missing ;
+70          TITLE 'Churn vs Partner';
+71         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+72
+73         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+74          VBAR Dependents/ group = churn stat=percent missing ;
+75          TITLE 'Churn vs Dependents';
+76         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+77
+78         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+79          VBAR PhoneService/ group = churn stat=percent missing ;
+80          TITLE 'Churn vs Multiplelines';
+81         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+82
+83         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+84          VBAR MultipleLines/ group = churn stat=percent missing ;
+85          TITLE 'Churn vs Multiplelines';
+86         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot6.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+87
+88         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+89          VBAR InternetService/ group = churn stat=percent missing ;
+90          TITLE 'Churn vs InternetService';
+91         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot7.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+92
+93         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+94          VBAR OnlineSecurity/ group = churn stat=percent missing ;
+95          TITLE 'Churn vs OnlineSecurity';
+96         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot8.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+97
+98         PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+99          VBAR OnlineBackup/ group = churn stat=percent missing ;
+100         TITLE 'Churn vs OnlineBackup';
+101        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot9.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+102
+103        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+104         VBAR DeviceProtection/ group = churn stat=percent missing ;
+105         TITLE 'Churn vs DeviceProtection';
+106        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot10.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+107
+108        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+109         VBAR TechSupport/ group = churn stat=percent missing ;
+110         TITLE 'Churn vs TechSupport';
+111        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot11.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+112
+113        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+114         VBAR StreamingTV/ group = churn stat=percent missing ;
+115         TITLE 'Churn vs StreamingTV';
+116        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot12.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+117
+118        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+119         VBAR Contract/ group = churn stat=percent missing ;
+120         TITLE 'Churn vs Contract';
+121        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot13.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+122
+123        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+124         VBAR PaperlessBilling/ group = churn stat=percent missing ;
+125         TITLE 'Churn vs PaperlessBilling';
+126        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot14.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+127
+128        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+129         VBAR PaymentMethod/ group = churn stat=percent missing ;
+130         TITLE 'Churn vs PaymentMethod';
+131        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot15.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+132
+133
+134        proc sgplot data= churn.customer_churn;
+135        vbox tenure/ category=churn group=churn attrid=myid;
+136        title 'Churn vs Tenure';
+137        run;
+NOTE: Listing image output written to ./ods_output/sgplot16.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+138
+139        proc sgplot data= churn.customer_churn;
+140        vbox MonthlyCharges/ category=churn group=churn attrid=myid;
+141        title 'Churn vs MonthlyCharges';
+142        run;
+NOTE: Listing image output written to ./ods_output/sgplot17.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+143
+144        proc sgplot data= churn.customer_churn;
+145        vbox TotalCharges/ category=churn group=churn attrid=myid;
+146        title 'Churn vs TotalCharges';
+147        run;
+NOTE: Listing image output written to ./ods_output/sgplot18.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+148
+149        PROC SGPLOT DATA = churn.customer_churn pctlevel = group;
+150         VBAR SeniorCitizen/ group = Partner stat=percent missing ;
+151         TITLE 'SeniorCitizen vs Partner';
+152        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot19.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
